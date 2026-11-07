@@ -3,7 +3,7 @@
 # vale off
 # tags used by just-the-docs theme
 layout: default
-nav_order: 1
+nav_order: 10
 parent: Tutorials
 # tags used by AI files
 description: Add a `task` resource to the service

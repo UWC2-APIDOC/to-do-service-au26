@@ -102,6 +102,6 @@ curl -X POST http://{server_url} \
 
 ***
 [**Sign Up**](../tutorials/enroll-a-new-user.md) |
-[**Tutorials**](../tutorials/tutorials.md) |
+[**Tutorials**](../tutorials.md) |
 [**API Reference**](../index.md#api-reference-docs)
 | Copyright &copy; APIDOC310

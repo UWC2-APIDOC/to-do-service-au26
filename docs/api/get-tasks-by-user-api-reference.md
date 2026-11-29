@@ -174,7 +174,7 @@ Replace `5` with an ID that appears in the `userId` field of at least one task t
 
 - [Task resource definition](task.md)
 - [User resource definition](user.md)
-- [Tutorials directory](../tutorials/)
+- [Tutorials directory](../tutorials.md)
 
 > **Documentation note:** This page describes read-only filtering. To create a task, use
 > `POST /tasks`. To retrieve one task by its task ID, use `GET /tasks/{id}`. The

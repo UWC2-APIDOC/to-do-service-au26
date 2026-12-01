@@ -4,7 +4,7 @@
 # tags used by just-the-docs theme
 layout: default
 parent: user resource
-nav_order: 1
+nav_order: 2
 # tags used by AI files
 description: GET all `user` resources from the service
 topic_type: reference
@@ -36,7 +36,8 @@ last_updated: "2026-03-01"
 
 # Get all users
 
-Returns an array of [`user`](user.md) objects that contains all users that have registered with the service.
+Returns an array of [`user`](user.md) objects that contains all users
+that have registered with the service.
 
 [Jump to examples](#examples)
 

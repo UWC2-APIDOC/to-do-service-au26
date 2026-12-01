@@ -1,8 +1,6 @@
 ---
-# markdownlint-disable
-# vale off
 layout: default
-description: <REPLACE with description of this API endpoint>
+description: Retrieve a user by ID or create a user in the To-Do Service API.
 topic_type: reference
 # test:
 #   test_apps:
@@ -12,25 +10,29 @@ topic_type: reference
 #   testable:
 #     - GET example / 200
 #     - POST example / 201
-# vale  on
-# markdownlint-enable
 ---
 
-# Assignment 5.3
+# Retrieve and create users
 
 <!-- vale Google.Acronyms = off -->
 
-**Author:** `Sharvil Gupta`
+**Author:** Sharvil Gupta
 
-{REPLACE WITH a brief description of what this endpoint does.}
+Use `GET /users/1` to retrieve the user with ID `1`. Use `POST /users` to
+create a user with a first name, a last name, and an email address.
+
+These examples use `http://localhost:3000` as the base URL. Start the local
+To-Do Service API before sending requests. If your server runs at a different
+address, replace the base URL in each example with your server's base URL.
 
 ## curl examples
 
-{REPLACE WITH an overview of this section. Be sure to explain what {server_url} means if you use it.}
+Run these commands in a terminal to retrieve an existing user and create a new
+one.
 
 ### `GET` example (curl)
 
-{The GET request retrieves the user whose ID is 1 from the /users resource. If that user exists, the server returns a 200 OK status and a JSON object containing the user's information.}
+This request retrieves the user with ID `1`.
 
 #### `GET` example request (curl)
 
@@ -40,24 +42,25 @@ curl http://localhost:3000/users/1
 
 #### `GET` example response (curl)
 
+The server returns `200 OK` and a JSON object containing the user record.
+
 ```json
-[
-  {
-    "lastName": "Smith",
-    "firstName": "Ferdinand",
-    "email": "f.smith@example.com",
-    "id": 1
-  },
+{
+  "lastName": "Smith",
+  "firstName": "Ferdinand",
+  "email": "f.smith@example.com",
+  "id": 1
+}
 ```
 
 ### `POST` example (curl)
 
-{The POST request sends a JSON object containing a new user's first name, last name, and email address to the /users endpoint.}
+This request creates a user named Jane Doe.
 
 #### `POST` example request (curl)
 
 ```bash
-curl -X POST http://{server_url}/users \
+curl -X POST http://localhost:3000/users \
   -H "Content-Type: application/json" \
   -d '{
     "firstName": "Jane",
@@ -68,98 +71,80 @@ curl -X POST http://{server_url}/users \
 
 #### `POST` example response (curl)
 
+The server returns `201 Created` and the new user record. The server assigns
+the ID, so the value in your response can differ from the example.
+
 ```json
-{{
+{
   "firstName": "Jane",
   "lastName": "Doe",
   "email": "jane.doe@example.com",
   "id": 7
-}}
+}
 ```
 
 ## Postman examples
 
-{## Postman examples
-
-This section demonstrates how to use Postman to send GET and POST requests to the To-Do Service API and examine the JSON responses. The GET request retrieves existing user information, while the POST request creates a new user in the database.
-
-The `{server_url}` placeholder represents the base URL of the API server.}
+Use Postman to send the requests and inspect the status code and JSON response.
 
 ### `GET` example (Postman)
 
-{The GET request uses Postman to retrieve an existing user from the To-Do Service API. The request is sent to the `/users/1` endpoint at `http://localhost:3000/users/1`. If successful, the server returns an HTTP **200 OK** status code and a JSON object containing the user's ID, first name, last name, and email address. Unlike a POST request, a GET request retrieves information without creating or modifying data.}
-
 #### `GET` example request (Postman)
 
-```bash
-{Rhttp://localhost:3000/users/1}
-```
+1. Create an HTTP request and select `GET`.
+2. Enter `http://localhost:3000/users/1` in the URL field.
+3. Select **Send**.
 
 #### `GET` example response (Postman)
 
+Postman displays `200 OK` and the user record in the response body.
+
 ```json
-{lastName	Smith
-firstName	Ferdinand
-email	f.smith@example.com
-id	1}
+{
+  "lastName": "Smith",
+  "firstName": "Ferdinand",
+  "email": "f.smith@example.com",
+  "id": 1
+}
 ```
 
 ### `POST` example (Postman)
 
-{The POST request uses Postman to create a new user in the To-Do Service database. The request sends a JSON object containing the user's first name, last name, and email address to the `/users` endpoint at `http://localhost:3000/users`. If successful, the server adds the new user to the database and returns an HTTP **201 Created** status code, along with a JSON response containing the user's information and a unique ID assigned by the server.}
-
 #### `POST` example request (Postman)
 
-```bash
-{
-  curl -X POST http://{server_url}/users \
-  -H "Content-Type: application/json" \
-  -d '{
-    "firstName": "Jane",
-    "lastName": "Doe",
-    "email": "jane.doe@example.com"
-  }'
-
-}
-```
+1. Create an HTTP request and select `POST`.
+2. Enter `http://localhost:3000/users` in the URL field.
+3. In **Body**, select **raw**, then select **JSON** as the format.
+4. Paste the request body below and select **Send**.
 
 ##### `POST` request headers (Postman)
 
-```text
-{
-X-Powered-By Express 
-Vary Origin, Accept-Encoding
-Access-Control-Allow-Credentials true
-Cache-Control no-cache
-Pragma no-cache
-Expires -1
-X-Content-Type-Options nosniff
-Content-Type application/json; 
-charset=utf-8 Content-Length
-98 Etag W/"62-7ZVLmu4Y1DoKejs7Q1BR3SVfj/s" 
-Date Sat, 07 Nov 2026 01:31:38 GMT
-Connection keep-alive
-Keep-Alive timeout=5
-}
+Selecting **JSON** for the raw body sets the request's content type.
+
+```http
+Content-Type: application/json
 ```
 
-##### `POST` request data (Postman)
+##### `POST` request body (Postman)
 
 ```json
-{{
+{
   "firstName": "Jane",
   "lastName": "Doe",
   "email": "jane.doe@example.com"
-}}
+}
 ```
 
 #### `POST` example response (Postman)
 
+Postman displays `201 Created` and the new user record, including the
+server-assigned ID.
+
 ```json
-{{
-    "firstName": "Jane",
-    "lastName": "Doe",
-    "email": "jane.doe@example.com",
-    "id": 9
-}}
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane.doe@example.com",
+  "id": 9
+}
 ```

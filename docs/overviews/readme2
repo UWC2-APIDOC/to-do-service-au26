@@ -1,0 +1,69 @@
+# To-Do Service
+
+The To-Do Service is a sample REST API for managing users and their to-do
+lists. Use it to enroll a user, assign a task, and retrieve the tasks assigned
+to that user. The service runs locally with JSON Server and comes with sample
+users and tasks so you can try a request immediately.
+
+## What you can do
+
+| Resource | What it represents | Example requests |
+| --- | --- | --- |
+| `/users` | User records with a name and email address | `GET /users`, `GET /users/1`, `POST /users` |
+| `/tasks` | To-do items with a title, description, due date, and assigned user | `GET /tasks?userId=1`, `POST /tasks`, `DELETE /tasks/1` |
+
+A task's `userId` corresponds to the user's `id`. For example, to build a
+to-do list for user 1, send `GET /tasks?userId=1`.
+
+## Try the API locally
+
+You'll need Git, Node.js with npm, and curl. Run these commands in a terminal
+to start the service with a copy of the sample database.
+
+```bash
+git clone https://github.com/sharvil-gupta/to-do-service-au26.git
+cd to-do-service-au26
+cp api/to-do-db-source.json api/to-do-db-local.json
+npx json-server@0.17.4 --watch api/to-do-db-local.json --port 3000
+```
+
+Keep the server running. In a second terminal, retrieve the tasks assigned to
+user 1.
+
+```bash
+curl --fail --silent --show-error 'http://localhost:3000/tasks?userId=1'
+```
+
+The server returns a JSON array. With the sample data, it includes the
+**Grocery shopping** task. Create, update, and delete requests modify your
+local copy of the database.
+
+## API documentation
+
+- [Add a new task](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/docs/tutorials/add-a-new-task.md)
+- [Enroll a new user](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/docs/tutorials/enroll-a-new-user.md)
+- [Get a user by ID](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/docs/api/users-get-user-by-id.md)
+- [Get tasks by user](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/docs/api/get-tasks-by-user-api-reference.md)
+- [OpenAPI specification](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/api/to-do-service-spec.yaml)
+- [Published course documentation](https://uwc2-apidoc.github.io/to-do-service-au26/)
+
+## Course and contributor resources
+
+| Audience | Where to start |
+| --- | --- |
+| Students and contributors | [Documentation requirements](https://uwc2-apidoc.github.io/to-do-service-au26/contributors-guide/documentation-requirements/) and [writers guide](https://uwc2-apidoc.github.io/to-do-service-au26/contributors-guide/writers-guide/) |
+| Instructors | [Instructor guide and workflow reporting](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/reporting/_REPORTING_README.md#instructor-guide) |
+| Maintainers | [Maintainer guide and validation tools](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/tools/_TOOLS_README.md#maintainer-guide) |
+
+Follow your assignment instructions for file placement in `docs/` or
+`assignments/`. Run Vale and Markdownlint before opening a pull request. For
+help with an automated check, see the
+[validation errors reference](https://uwc2-apidoc.github.io/to-do-service-au26/contributors-guide/validation-errors-table/).
+
+## About this project
+
+The To-Do Service is an experimental mock API for APIDOC 310 A, API
+Documentation. The project is available under the
+[MIT License](https://github.com/sharvil-gupta/to-do-service-au26/blob/main/LICENSE).
+
+ 
